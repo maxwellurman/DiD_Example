@@ -25,6 +25,7 @@
 | dins_2013             | dins level in 2013, the year prior to the earliest intervention date        |
 
 ## Exploratory Data Analysis
+*Intervention cohorts*
 - There are 46 states in the data.
 - Not all states are treated.
 - Cohorts in 2015 to 2019 are small.
@@ -38,6 +39,21 @@
 | 2017             | 2     |
 | 2019             | 1     |
 
+*Distribution of dins in 2008 and 2013*
+- During the pre-period for all states the distribution of dins by state is very similar.
+- Lowest states are around 0.550 and the highest states are around 0.775.
+- States that start lower have more “room” to increase.  This could lead to heterogenous treatment effects.
+<img width="629" height="470" alt="image" src="https://github.com/user-attachments/assets/6199be9d-243a-447f-96bf-ec22673e4aa0" />
 
-
+*Distribution of dins in 2013 and 2019*
+- Notable change in the distribution of dins between 2013 and 2019.
+- Median in 2019 is near the maximum in 2013.
+- Note that the histogram includes the never treated states, so it is possible that dins were trending upward over time absent the intervention.
 <img width="629" height="470" alt="image" src="https://github.com/user-attachments/assets/d9d07fab-ffb8-40f0-ae90-733f0b6e706f" />
+
+## Two-way Fixed Effects (“TWFE”) Model Excluding States with Post-2014 Interventions
+
+
+
+
+
