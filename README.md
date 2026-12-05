@@ -166,7 +166,36 @@ Yᵢₜ = αᵢ + λₜ + τWᵢₜ + εᵢₜ
 *Results*
 - Because a large majority of units are either untreated or treated in 2014, the existence of forbidden comparisons does not have a large impact on the overall ATT.
   -  Weight on Late vs Early is low.
-  -  Note: bacondecomp python library can create these outputs quickly.  
+  -  Note: bacondecomp python library can create these outputs quickly.
+
+| # | Treated | Control | Estimate | Weight | Type |
+|---:|---|---|---:|---:|---|
+| 1 | 2014 | 2015 | 0.066569 | 0.019423 | Early vs Late |
+| 2 | 2015 | 2014 | 0.030657 | 0.016186 | Late vs Early |
+| 3 | 2014 | 2016 | 0.050191 | 0.025898 | Early vs Late |
+| 4 | 2016 | 2014 | 0.054293 | 0.017265 | Late vs Early |
+| 5 | 2015 | 2016 | 0.004156 | 0.002060 | Early vs Late |
+| 6 | 2016 | 2015 | 0.041763 | 0.001177 | Late vs Early |
+| 7 | 2014 | 2017 | 0.048755 | 0.019423 | Early vs Late |
+| 8 | 2017 | 2014 | 0.077061 | 0.009712 | Late vs Early |
+| 9 | 2015 | 2017 | 0.008627 | 0.002060 | Early vs Late |
+| 10 | 2017 | 2015 | 0.063994 | 0.000883 | Late vs Early |
+| 11 | 2016 | 2017 | 0.014519 | 0.000785 | Early vs Late |
+| 12 | 2017 | 2016 | 0.031976 | 0.000294 | Late vs Early |
+| 13 | 2014 | 2019 | 0.088171 | 0.064744 | Early vs Late |
+| 14 | 2019 | 2014 | 0.025483 | 0.010791 | Late vs Early |
+| 15 | 2015 | 2019 | 0.061097 | 0.008240 | Early vs Late |
+| 16 | 2019 | 2015 | 0.027470 | 0.001177 | Late vs Early |
+| 17 | 2016 | 2019 | 0.090775 | 0.004709 | Early vs Late |
+| 18 | 2019 | 2016 | 0.005429 | 0.000589 | Late vs Early |
+| 19 | 2017 | 2019 | 0.110885 | 0.001766 | Early vs Late |
+| 20 | 2019 | 2017 | 0.033589 | 0.000196 | Late vs Early |
+| 21 | 2014 | Never | 0.074936 | 0.621542 | Never vs timing |
+| 22 | 2015 | Never | 0.046864 | 0.082401 | Never vs timing |
+| 23 | 2016 | Never | 0.082729 | 0.050226 | Never vs timing |
+| 24 | 2017 | Never | 0.102274 | 0.021189 | Never vs timing |
+| 25 | 2019 | Never | 0.030944 | 0.017265 | Never vs timing |
+
 ![Bacon Decomo](bacondecomp_output.png)
 
 *Results with an altering the dataset*
