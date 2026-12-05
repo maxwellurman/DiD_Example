@@ -139,6 +139,7 @@ Yᵢₜ = αᵢ + λₜ + τWᵢₜ + εᵢₜ
 - Takes about two years for the treatment to achieve its full effect.
 - The treatment effect has dropped slightly.
   - This may be because all states, on average for both treated and untreated, start to see rises in dins in 2014 (as graphed above)
+
 | Event Time | TWFE Model Excluding Units Treated After 2014 | Staggered Adoption with Cohort Groups |
 |---|---:|---:|
 | Treatment year | 0.049 | 0.043 |
@@ -150,3 +151,46 @@ Yᵢₜ = αᵢ + λₜ + τWᵢₜ + εᵢₜ
 
 ## Biased Model and Bacon Decomposition
 *Introduction*
+- If the standard TWFE is ran using all the data, the "biased" ATT is 0.070, which is very similar to the unbiased ATT of 0.068.
+- Why do these data result in an ATT that is similar between the two approaches?
+- One way to visualize "bias" is through Bacon Decomposition.
+- Bacon Decomposition decomposes the TWFE ATT parameter into all the of 2 x 2 difference-in-differences combinations underlying the result.
+  - For example, in a 3 group scenario: early treated units, late treated units, and untreated units.  The TWFE ATT parameter can be decomposed into a weighted average of the four 2 x 2 difference-in-differences calculations:
+      1.	Early v. Untreated
+      2.	Late v. Untreated
+      3.	Early v. Late
+      4.	Late v. Early ("Forbidden Comparison" b/c already treated "Early" units are the control)
+- With six treatment cohorts (as there are in this data), there are 25 2x2 difference-in-differences comparisons.
+  - Many will be forbidden (e.g., 2015 treated v. 2014 control)
+
+*Results*
+- Because a large majority of units are either untreated or treated in 2014, the existence of forbidden comparisons does not have a large impact on the overall ATT.
+  -  Weight on Late vs Early is low.
+  -  Note: bacondecomp python library can create these outputs quickly.  
+![Bacon Decomo](bacondecomp_output.png)
+
+*Results with an altering the dataset*
+- Alteration
+  - Two changes are made, both of which caused the TWFE to become biased.
+  - First, remove untreated observations from the dataset.
+    - This will mean a greater weight in the ATT will come from Late v. Early
+  - Second, alter the post-treatment dins outcomes to increase by 0.01 each year.
+    - This will create heterogenous treatment effects over time.
+- What is the aggregate DID using the new, altered data and a staggered group-time approach?
+  - ATT: 0.0936
+<img width="989" height="481" alt="image" src="https://github.com/user-attachments/assets/900c32b3-2f52-4445-b1e1-bbee7c0fad1a" />
+
+- What is the DID using the new, altered data a TWFE regression?
+  - 0.0667, ~29% less than the unbiased ATT.
+  - Now, almost 30% of weight is placed on forbidden comparisons.
+![Bacon Decomo](bacondecomp_output_2.png)
+
+- Takeaways
+  - TWFE becomes more biased when there are more “forbidden” comparisons (e.g., few or no untreated units)
+  - TWFE becomes more biased when treatment effects are heterogenous over time.
+
+## Conclusions
+- Expanded Medicaid eligibility resulted in a higher rate of insured in low-income childless adults.
+- The average treatment effect on states that expanded eligibility was approximately 7 percentage points.
+- Future work could look at whether Medicaid eligibility had an impact on health outcomes rather than enrollment, which would be a more powerful assessment of the policy.
+- Additionally, examining more covariates and more granular time series data would be an interesting extension.
