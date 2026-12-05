@@ -52,7 +52,7 @@
 <img width="629" height="470" alt="image" src="https://github.com/user-attachments/assets/d9d07fab-ffb8-40f0-ae90-733f0b6e706f" />
 
 ## Two-way Fixed Effects (“TWFE”) Model Excluding States with Post-2014 Interventions
-*Setup*
+*Introduction*
 - As a starting point, I exclude the eight states that are treated in 2015 or later.
 - Creates a 2 x 2 setup where the ATT can be determined using a TWFE regression.
   - “state” (denoted as α) are the unit-fixed effects
@@ -108,6 +108,18 @@ Yᵢₜ = αᵢ + λₜ + τWᵢₜ + εᵢₜ
 <img width="630" height="470" alt="image" src="https://github.com/user-attachments/assets/2a0ac49b-3d74-4bb4-95ba-81f4b6ca224e" />
 
 ## Staggered Adoption: Cohort Groups
+*Introduction*
+- TWFE regression directly estimated the ATT for all treated units.
+- To handle staggered adoption, instead estimate the group-time effects for each treated cohort.
+- For example, the ATT(g=2014, t=2014) is the treatment effect for units treated in 2014 in the year 2014.
+- This quantity can be calculated manually using the difference-in-differences from four conditional means:
+  - ATT(2014,2014)=(E[Y|D=1,t=2014]- E[Y|D=1,t=2013])-(E[Y|D=0,t =2014]- E[Y|D=0,t=2013])
+- In this setup, D=1 refers to units that are treated in 2014 and D = 0 refers to units that are never treated.
+  - This means that there must be parallel trends between the 2014 cohort and never treated units specifically.
+-   The ATT(2014, 2014) is 0.042.
+  - I used this manually calculated result to confirm the results of the subsequent regression.<br>
 
+
+![equation](https://latex.codecogs.com/svg.image?Y_{it}=\alpha_i+\lambda_t+\sum_{g\in\mathcal{G}}\sum_{t\neq%20g-1}\tau_{g,t}\,\mathbf{1}[G_i=g]\,\mathbf{1}[T=t]+\varepsilon_{it})
 
 
