@@ -116,10 +116,35 @@ Yᵢₜ = αᵢ + λₜ + τWᵢₜ + εᵢₜ
   - ATT(2014,2014)=(E[Y|D=1,t=2014]- E[Y|D=1,t=2013])-(E[Y|D=0,t =2014]- E[Y|D=0,t=2013])
 - In this setup, D=1 refers to units that are treated in 2014 and D = 0 refers to units that are never treated.
   - This means that there must be parallel trends between the 2014 cohort and never treated units specifically.
--   The ATT(2014, 2014) is 0.042.
+  - Note: It is also valid and possible to use "not yet treated" as the D = 0.
+- The ATT(2014, 2014) is 0.042.
   - I used this manually calculated result to confirm the results of the subsequent regression.<br>
+- It is possible to return all group-time ATTs by altering the TWFE functional form and collecting the fitted τ_(g,t)
+![Event study regression equation](equation.png)
 
+*Results*
+- Each group is positively influenced by the intervention
+- No anticipation periods (except Group 2017).
+- Notes:
+  - The post 2014 cohorts are small.
+  - CSDID library in python is great for these analyses.
+<img width="990" height="536" alt="image" src="https://github.com/user-attachments/assets/3a1b342c-39d1-429c-80cb-f9a99fda5a76" />
 
-![equation](https://latex.codecogs.com/svg.image?Y_{it}=\alpha_i+\lambda_t+\sum_{g\in\mathcal{G}}\sum_{t\neq%20g-1}\tau_{g,t}\,\mathbf{1}[G_i=g]\,\mathbf{1}[T=t]+\varepsilon_{it})
+-  These results can also be aggregated.
+  -  ATT: 0.0668
+  -  95% CI: [0.0517, 0.0819]
+  -  No anticipation periods.
+<img width="989" height="481" alt="image" src="https://github.com/user-attachments/assets/634a4558-84d9-47b6-bf78-11ff861313d8" />
 
+- Takes about two years for the treatment to achieve its full effect.
+- The treatment effect has dropped slightly.
+  - This may be because all states, on average for both treated and untreated, start to see rises in dins in 2014 (as graphed above)
+| Event Time | TWFE Model Excluding Units Treated After 2014 | Staggered Adoption with Cohort Groups |
+|---|---:|---:|
+| Treatment year | 0.049 | 0.043 |
+| Treatment year + 1 | 0.075 | 0.065 |
+| Treatment year + 2 | 0.084 | 0.075 |
+| Treatment year + 3 | 0.077 | 0.071 |
+| Treatment year + 4 | 0.079 | 0.073 |
+| Aggregate ATT | 0.077 | 0.068 |
 
