@@ -52,8 +52,30 @@
 <img width="629" height="470" alt="image" src="https://github.com/user-attachments/assets/d9d07fab-ffb8-40f0-ae90-733f0b6e706f" />
 
 ## Two-way Fixed Effects (“TWFE”) Model Excluding States with Post-2014 Interventions
+*Setup*
+- As a starting point, I exclude the eight states that are treated in 2015 or later.
+- Creates a 2 x 2 setup where the ATT can be determined using a TWFE regression.
+  - “state” (denoted as α) are the unit-fixed effects
+  - “year” (denoted as λ) are the time-fixed effects
+  - fitted parameter τ is the average treatment effect on the treated units:  
+Yᵢₜ = αᵢ + λₜ + τWᵢₜ + εᵢₜ
 
+*Results*
+- ATT: 0.075
+- P-Value: <0.0001
+- 95% Confidence Interval, clustered standard errors: [0.055, 0.094]
+  - This results in a wider confidence interval and helps correct for the fact that “regular” standard errors rely on an expectation of independent, identically distributed data, which does not hold in panel data.
+- Interpretation: Expanded Medicaid coverage under the Affordable Care Act caused the share of low-income childless adults with health insurance to rise by about 7.5 percentage points.
 
+*Assumptions*
+1. Parallel Trends: The trajectory of outcomes across time would be the same, on average, for treatment and control groups in the absence of treatment.
+2. No Anticipation: There is no “spillover” effect in pre-intervention years. For example, individuals do not enroll in Medicaid in anticipation of upcoming rule changes.
+
+*Effect Dynamics Over time*
+ - Created using series of TWFE regressions.
+ - In the first regression, the pre-period is 2009, and the post-period is 2010; in the second regression, the pre-period is 2009 and 2010, and the post-period is 2011. This is repeated until the pre-period is 2009 to 2013 (the actual pre-period), and the post-period is 2014.
+ - From this point, the TWFE regression is looped using the complete pre-period from 2009 to 2013 and each individual post period.
+<img width="630" height="470" alt="image" src="https://github.com/user-attachments/assets/90be1baa-859f-4dd9-9737-294777ac49b8" />
 
 
 
