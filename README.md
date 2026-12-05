@@ -72,10 +72,42 @@ Yᵢₜ = αᵢ + λₜ + τWᵢₜ + εᵢₜ
 2. No Anticipation: There is no “spillover” effect in pre-intervention years. For example, individuals do not enroll in Medicaid in anticipation of upcoming rule changes.
 
 *Effect Dynamics Over time*
- - Created using series of TWFE regressions.
- - In the first regression, the pre-period is 2009, and the post-period is 2010; in the second regression, the pre-period is 2009 and 2010, and the post-period is 2011. This is repeated until the pre-period is 2009 to 2013 (the actual pre-period), and the post-period is 2014.
- - From this point, the TWFE regression is looped using the complete pre-period from 2009 to 2013 and each individual post period.
+ - Setup
+   - Created using series of TWFE regressions.
+   - In the first regression, the pre-period is 2009, and the post-period is 2010; in the second regression, the pre-period is 2009 and 2010, and the post-period is 2011. This is repeated until the pre-period is 2009 to 2013 (the actual pre-period), and the post-period is 2014.
+   - From this point, the TWFE regression is looped using the complete pre-period from 2009 to 2013 and each individual post period.
+ - Takeaways
+   - No anticipation assumption holds.
+   - Policy takes about two years to be fully realized.
+
+| year  | att     |
+|-----:|-----------:|
+| 2014 | 0.048579   |
+| 2015 | 0.074952   |
+| 2016 | 0.083816   |
+| 2017 | 0.076859   |
+| 2018 | 0.078850   |
+
 <img width="630" height="470" alt="image" src="https://github.com/user-attachments/assets/90be1baa-859f-4dd9-9737-294777ac49b8" />
+
+*Parallel Trends and Heterogenous Effects*
+- Setup
+  - Reminder: dins_2013 is the dins level of each state in 2013, just prior to the intervention.
+  - Split the states into two groups, above median 2013 dins and below median 2013 dins.
+  - Plot the average dins of these two groups over time split between treatment and control.
+- Takeaways
+  - Treatment and control groups have similar pre-treatment behavior.
+  - The "Low" starting point states, on average, have a greater delta between the treatment and control in the post-period.
+  - The policy corresponds to a change in non-treatment dins as well.
+<img width="630" height="470" alt="image" src="https://github.com/user-attachments/assets/309be0a3-343b-4f3d-bc01-2cd19fef7b60" />
+
+- Exploration of heterogenous treatment effects
+  - Interact the dins group variable with W in the TWFE model so that the model returns an ATT for each group.
+  - ATT dins_group = high: 0.092
+  - ATT dins_group = low: 0.071
+<img width="630" height="470" alt="image" src="https://github.com/user-attachments/assets/2a0ac49b-3d74-4bb4-95ba-81f4b6ca224e" />
+
+## Staggered Adoption: Cohort Groups
 
 
 
