@@ -148,3 +148,5 @@ Yᵢₜ = αᵢ + λₜ + τWᵢₜ + εᵢₜ
 | Treatment year + 4 | 0.079 | 0.073 |
 | Aggregate ATT | 0.077 | 0.068 |
 
+## Biased Model and Bacon Decomposition
+*Introduction*
