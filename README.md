@@ -24,4 +24,20 @@
 | state_id                | Year a state expanded Medicaid        |
 | dins_2013             | dins level in 2013, the year prior to the earliest intervention date        |
 
+## Exploratory Data Analysis
+- There are 46 states in the data.
+- Not all states are treated.
+- Cohorts in 2015 to 2019 are small.
+
+| intervention_year | Count |
+|------------------|-------|
+| never            | 16    |
+| 2014             | 22    |
+| 2015             | 3     |
+| 2016             | 2     |
+| 2017             | 2     |
+| 2019             | 1     |
+
+
+
 <img width="629" height="470" alt="image" src="https://github.com/user-attachments/assets/d9d07fab-ffb8-40f0-ae90-733f0b6e706f" />
